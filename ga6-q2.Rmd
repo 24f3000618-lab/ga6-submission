@@ -1,0 +1,38 @@
+---
+title: "GA6 Question 2"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+library(ggplot2)
+library(tidyr)
+library(dplyr)
+```
+
+```{r data}
+data <- data.frame(
+  Year = c(2015, 2016, 2017, 2018, 2019, 2020),
+  Facebook = c(1500, 1600, 1700, 1800, 1900, 2000),
+  Instagram = c(400, 600, 800, 1000, 1200, 1400),
+  Twitter = c(300, 320, 350, 370, 390, 400)
+)
+
+# Convert data to long format for ggplot
+long_data <- data %>%
+  pivot_longer(cols = c(Facebook, Instagram, Twitter),
+               names_to = "Platform",
+               values_to = "Users")
+```
+
+```{r plot}
+ggplot(long_data, aes(x = Year, y = Users, color = Platform)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Users of Social Media Platforms Over Time",
+    x = "Year",
+    y = "Number of Users (millions)",
+    color = "Platform"
+  ) +
+  theme_minimal()
+```
